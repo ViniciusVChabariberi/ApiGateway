@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: cadastro_instancia_1
+          uri: http://localhost:8081
+          predicates:
+            - Path=/app1/**
+          filters:
+            - RewritePath=/app1/(?<segment>.*), /$\{segment}
+
+        - id: cadastro_instancia_2
+          uri: http://localhost:8082
+          predicates:
+            - Path=/app2/**
+          filters:
+            - RewritePath=/app2/(?<segment>.*), /$\{segment}
